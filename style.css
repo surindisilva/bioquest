@@ -1,0 +1,42 @@
+*{box-sizing:border-box;font-family:Poppins,sans-serif}
+body{
+  margin:0;
+  background:linear-gradient(135deg,#b7e4c7,#95d5b2);
+  text-align:center;
+}
+.app{max-width:420px;margin:auto;padding:15px}
+.screen{display:none}
+.active{display:block}
+
+.logo{width:90px;margin-bottom:10px}
+
+button{
+  padding:12px;
+  margin:8px;
+  width:90%;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  background:#2d6a4f;
+  color:white;
+}
+
+.drag-area,.drop-area{
+  display:flex;
+  justify-content:space-around;
+  margin:20px;
+}
+
+.drag{
+  background:#52b788;
+  padding:15px;
+  border-radius:10px;
+  cursor:grab;
+}
+
+.drop{
+  background:#d8f3dc;
+  padding:15px;
+  border-radius:10px;
+  width:40%;
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BioQuest 🧬</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bg" src="assets/bg-music.mp3" loop></audio>
+<audio id="correct" src="assets/correct.mp3"></audio>
+<audio id="wrong" src="assets/wrong.mp3"></audio>
+
+<div class="app">
+
+<!-- START -->
+<div class="screen active" id="start">
+  <img src="assets/logo.png" class="logo">
+  <h1>🧬 BioQuest</h1>
+  <input id="name" placeholder="Your Name">
+  <button onclick="goLevels()">Start</button>
+</div>
+
+<!-- LEVEL SELECT -->
+<div class="screen" id="levels">
+  <h2>🎯 Choose Level</h2>
+  <button onclick="startQuiz('EASY')">🌱 Easy</button>
+  <button onclick="startQuiz('MEDIUM')">🌿 Medium</button>
+  <button onclick="startQuiz('HARD')">🔥 Hard</button>
+  <button onclick="startDrag()">🧠 Match Organs</button>
+  <button onclick="startSpeed()">⏱ Speed Round</button>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="quiz">
+  <div class="top">
+    <span id="progress"></span>
+    <span id="timer"></span>
+  </div>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+</div>
+
+<!-- DRAG & DROP -->
+<div class="screen" id="drag">
+  <h2>🧠 Match the Organ</h2>
+  <div class="drag-area">
+    <div draggable="true" class="drag" id="heart">❤️ Heart</div>
+    <div draggable="true" class="drag" id="brain">🧠 Brain</div>
+  </div>
+
+  <div class="drop-area">
+    <div class="drop" data-match="heart">Pumps blood</div>
+    <div class="drop" data-match="brain">Controls body</div>
+  </div>
+</div>
+
+<!-- SPEED ROUND -->
+<div class="screen" id="speed">
+  <h2>⏱ Speed Round</h2>
+  <p id="speedQ"></p>
+  <button onclick="speedAns(true)">True</button>
+  <button onclick="speedAns(false)">False</button>
+</div>
+
+<!-- BADGE -->
+<div class="screen" id="badge">
+  <h1>🏅 Badge Unlocked!</h1>
+  <p id="badgeText"></p>
+  <button onclick="showScores()">High Scores</button>
+</div>
+
+<!-- SCORES -->
+<div class="screen" id="scores">
+  <h2>📊 High Scores</h2>
+  <ul id="list"></ul>
+  <button onclick="location.reload()">Home</button>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
